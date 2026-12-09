@@ -1,0 +1,9 @@
+# test
+
+FLOAD 0, 6.7
+FLOAD 1, 4.1
+FADD 2, 0, 1
+FSTASH 2, 100
+SYBAU
+
+# adds 6.7 and 4.1
