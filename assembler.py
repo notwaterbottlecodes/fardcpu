@@ -15,19 +15,29 @@ formats = {
     "FPOWER": (int, int, int),
     "STASH": (int, int),
     "FSTASH": (int, int),
+    "MOV": (int, int),
     "JMP": (int),
+    "JNZ": (int, int),
     "SYBAU": (),
 }
 
 def assemble(source_code):
-    program = []
+    lines = []
+    labels = {}
 
-    for line in source_code.strip().split("\n"):
-        line = line.strip()
+    for raw_line in source_code.strip().split("\n"):
+        line = raw_line.strip()
 
         if not line or line.startswith("#"):
             continue
 
+        if line.endswith(":"):
+            label_name = line[:-1].strip()
+            labels[label_name] = len(lines)
+        else:
+            lines.append(line)
+    program = []
+    for line in lines:
         # tokenizer
         segments = line.replace(",", " ").split()
         opcode = segments[0].upper()
@@ -38,8 +48,12 @@ def assemble(source_code):
 
         arg_types = formats[opcode]
 
+
         if len(args) != len(arg_types):
             raise SyntaxError(f"it's {len(arg_types)} args not {len(args)} args :skull:")
+
+        if opcode in ("JMP", "JNZ") and args[-1] in labels:
+            args[-1] = str(labels[args[-1]])
 
         converted_args = tuple(
             converter(arg) for converter, arg in zip(arg_types, args)
