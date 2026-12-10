@@ -1,0 +1,29 @@
+LOAD 0, 72
+STASH 0, 254
+LOAD 0, 101
+STASH 0, 254
+LOAD 0, 108
+STASH 0, 254
+LOAD 0, 108
+STASH 0, 254
+LOAD 0, 111
+STASH 0, 254
+LOAD 0, 32
+STASH 0, 254
+LOAD 0, 87
+STASH 0, 254
+LOAD 0, 111
+STASH 0, 254
+LOAD 0, 114
+STASH 0, 254
+LOAD 0, 108
+STASH 0, 254
+LOAD 0, 100
+STASH 0, 254
+LOAD 0, 33
+STASH 0, 254
+SYBAU
+
+# very intuitive
+# i have a lot of time on my hands
+# might make a function for this idk
