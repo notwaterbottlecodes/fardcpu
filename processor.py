@@ -89,6 +89,8 @@ class CPU:
         val = self.registers[reg]
         if addr == 255:
             print(val)
+        elif addr == 254:
+            print(chr(val), end="")
         else:
             self.memory[addr] = val
 
